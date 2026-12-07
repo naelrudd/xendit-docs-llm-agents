@@ -1,6 +1,6 @@
 # Index — Docs
 Source: https://docs.xendit.co/llms.txt
-Pages: 371
+Pages: 372
 
 | Path | First heading |
 |---|---|
@@ -152,6 +152,7 @@ Pages: 371
 | [docs/bri-virtual-account.md](https://docs.xendit.co/docs/bri-virtual-account.md) |  |
 | [docs/bsi-virtual-account.md](https://docs.xendit.co/docs/bsi-virtual-account.md) |  |
 | [docs/bss-virtual-account.md](https://docs.xendit.co/docs/bss-virtual-account.md) |  |
+| [docs/build-with-ai.md](https://docs.xendit.co/docs/build-with-ai.md) | Build with AI |
 | [docs/card-multi-currency-processing.md](https://docs.xendit.co/docs/card-multi-currency-processing.md) |  |
 | [docs/card-verification.md](https://docs.xendit.co/docs/card-verification.md) |  |
 | [docs/cards-2.md](https://docs.xendit.co/docs/cards-2.md) |  |
