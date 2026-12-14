@@ -159,6 +159,7 @@
 - [Network tokens](https://docs.xendit.co/docs/cards-network-tokens.md)
 - [Card multi-currency processing](https://docs.xendit.co/docs/card-multi-currency-processing.md): Optimize your international sales with Xendit's Card Multi-Currency Processing, allowing shoppers to pay in their currency while you settle in yours.
 - [Mastercard Transaction Link ID](https://docs.xendit.co/docs/mastercard-transaction-link-id.md)
+- [Platform token sharing for Cards](https://docs.xendit.co/docs/platform-token-sharing-cards.md): Learn how Xendit token sharing lets shoppers reuse saved cards across XenPlatform master and sub-accounts, including eligibility, consent, activation, and limits.
 - [Pay with authentication (3DS2)](https://docs.xendit.co/docs/pay-with-authentication.md)
 - [Pay and save (tokenizing the card)](https://docs.xendit.co/docs/create-a-token.md)
 - [Pay without authentication (no 3DS2)](https://docs.xendit.co/docs/merchant-initiated-transaction-1.md)
@@ -281,6 +282,7 @@
 - [Get the status of a payment token](https://docs.xendit.co/apidocs/get-payment-token.md)
 - [Cancel and deactivate a payment token](https://docs.xendit.co/apidocs/cancel-payment-token.md)
 - [Payment token webhook notification](https://docs.xendit.co/apidocs/payment-token-webhook-notification.md)
+- [List payment tokens of a customer](https://docs.xendit.co/apidocs/list-payment-tokens-of-a-customer.md)
 - [Create a session](https://docs.xendit.co/apidocs/create-session.md)
 - [Get the status of a session](https://docs.xendit.co/apidocs/get-session.md)
 - [Cancel a session](https://docs.xendit.co/apidocs/cancel-session.md)

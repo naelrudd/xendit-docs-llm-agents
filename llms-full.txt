@@ -1,6 +1,6 @@
 # Docs — Full corpus (single-file)
 Source: https://docs.xendit.co/llms.txt
-Pages: 372
+Pages: 374
 
 ========================================================================
 
@@ -34886,6 +34886,756 @@ objectobject
 
 ========================================================================
 
+# apidocs/list-payment-tokens-of-a-customer.md
+
+========================================================================
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.xendit.co/llms.txt
+> Use this file to discover all available pages before exploring further.
+
+# List payment tokens of a customer
+
+> Retrieve the active, reusable payment tokens of a customer across all payment channels.
+Results are sorted by `created` in descending order and capped at 100 items.
+
+
+## OpenAPI
+
+````json GET /v3/payment_tokens
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Payments",
+    "version": "3.0.0",
+    "description": "Payments API enables businesses to integrate seamless and secure payment processing into their platforms, \nsupporting key features like a customizable checkout page for user-friendly payment experiences, \ndirect payments through API for tailored and flexible transaction flows, \nand recurring subscriptions to automate billing for memberships or SaaS. \nThese APIs streamline payment processing by supporting multiple payment channels, \nensuring PCI compliance, and offering features like tokenization, real-time transactions, \nand automated retries for subscription payments, making them essential for modern, scalable businesses.\n"
+  },
+  "servers": [
+    {
+      "url": "https://api.xendit.co",
+      "description": "Xendit API"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Payment Request",
+      "x-displayName": "Payment Request"
+    },
+    {
+      "name": "Refund",
+      "x-displayName": "Refund"
+    },
+    {
+      "name": "Payment",
+      "x-displayName": "Payment"
+    },
+    {
+      "name": "Payment Token",
+      "x-displayName": "Payment Token"
+    },
+    {
+      "name": "Subscriptions",
+      "description": "Manage recurring plans and cycles",
+      "x-displayName": "Subscriptions"
+    },
+    {
+      "name": "Session",
+      "x-displayName": "Session"
+    },
+    {
+      "name": "Disputes",
+      "description": "Core dispute management endpoints",
+      "x-displayName": "Disputes"
+    }
+  ],
+  "paths": {
+    "/v3/payment_tokens": {
+      "get": {
+        "security": [
+          {
+            "Payments_API_BasicAuth": []
+          }
+        ],
+        "operationId": "ListPaymentTokens",
+        "summary": "List payment tokens of a customer",
+        "description": "Retrieve the active, reusable payment tokens of a customer across all payment channels.\nResults are sorted by `created` in descending order and capped at 100 items.\n",
+        "tags": [
+          "Payment Token"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Payments_API_APIVersionHeaderExternal"
+          },
+          {
+            "$ref": "#/components/parameters/Payments_API_ForUserIdHeaderParam"
+          },
+          {
+            "in": "query",
+            "name": "customer_id",
+            "required": true,
+            "description": "ID of the customer whose payment tokens you want to retrieve.",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "example": "cust-b98d6f63-d240-44ec-9bd5-aa42954c4f48"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of payment tokens of the customer",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "maxItems": 100,
+                      "items": {
+                        "$ref": "#/components/schemas/Payments_API_PaymentTokenSchema"
+                      }
+                    }
+                  }
+                },
+                "examples": {
+                  "List_Payment_Tokens": {
+                    "value": {
+                      "data": [
+                        {
+                          "payment_token_id": "pt-90392f42-d98a-49ef-a7f3-abcezas123",
+                          "business_id": "5f27a14a9bf05c73dd040bc8",
+                          "reference_id": "tokenize_ovo_user789",
+                          "customer_id": "cust-b98d6f63-d240-44ec-9bd5-aa42954c4f48",
+                          "country": "ID",
+                          "currency": "IDR",
+                          "channel_code": "OVO",
+                          "channel_properties": {
+                            "failure_return_url": "https://xendit.co/failure",
+                            "success_return_url": "https://xendit.co/success"
+                          },
+                          "status": "ACTIVE",
+                          "created": "2024-01-03T00:00:00Z",
+                          "updated": "2024-01-03T00:00:00Z"
+                        },
+                        {
+                          "payment_token_id": "pt-1402feb0-bb79-47ae-9d1e-e69394d3949c",
+                          "business_id": "5f27a14a9bf05c73dd040bc8",
+                          "reference_id": "tokenize_card_user456",
+                          "customer_id": "cust-b98d6f63-d240-44ec-9bd5-aa42954c4f48",
+                          "country": "ID",
+                          "currency": "IDR",
+                          "channel_code": "CARDS",
+                          "channel_properties": {
+                            "skip_three_ds": false,
+                            "failure_return_url": "https://xendit.co/failure",
+                            "success_return_url": "https://xendit.co/success"
+                          },
+                          "status": "ACTIVE",
+                          "created": "2024-01-01T00:00:00Z",
+                          "updated": "2024-01-01T00:00:00Z"
+                        }
+                      ]
+                    }
+                  },
+                  "No_Payment_Tokens": {
+                    "value": {
+                      "data": []
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/Payments_API_Http400ApiValidationError"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/Payments_API_Http500ServerError"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "Payments_API_APIVersionHeaderExternal": {
+        "in": "header",
+        "name": "api-version",
+        "schema": {
+          "example": "2024-11-11",
+          "type": "string",
+          "enum": [
+            "2024-11-11"
+          ]
+        }
+      },
+      "Payments_API_ForUserIdHeaderParam": {
+        "in": "header",
+        "name": "for-user-id",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "description": "The XenPlatform subaccount user id that will perform this transaction."
+      }
+    },
+    "schemas": {
+      "Payments_API_PaymentTokenSchema": {
+        "type": "object",
+        "description": "Payment Token object",
+        "properties": {
+          "payment_token_id": {
+            "$ref": "#/components/schemas/Payments_API_PaymentTokenId"
+          },
+          "channel_code": {
+            "$ref": "#/components/schemas/Payments_API_ChannelCode"
+          },
+          "country": {
+            "$ref": "#/components/schemas/Payments_API_Country"
+          },
+          "business_id": {
+            "$ref": "#/components/schemas/Payments_API_BusinessId"
+          },
+          "customer_id": {
+            "$ref": "#/components/schemas/Payments_API_CustomerId"
+          },
+          "reference_id": {
+            "$ref": "#/components/schemas/Payments_API_ReferenceId"
+          },
+          "currency": {
+            "$ref": "#/components/schemas/Payments_API_Currency"
+          },
+          "channel_properties": {
+            "$ref": "#/components/schemas/Payments_API_ChannelProperties"
+          },
+          "actions": {
+            "$ref": "#/components/schemas/Payments_API_ArrayOfActions"
+          },
+          "status": {
+            "$ref": "#/components/schemas/Payments_API_PaymentTokenStatus"
+          },
+          "token_details": {
+            "$ref": "#/components/schemas/Payments_API_TokenDetails"
+          },
+          "failure_code": {
+            "$ref": "#/components/schemas/Payments_API_PaymentTokenFailureCodes"
+          },
+          "description": {
+            "$ref": "#/components/schemas/Payments_API_Description"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Payments_API_MerchantMetadata"
+          },
+          "created": {
+            "$ref": "#/components/schemas/Payments_API_CreatedDateTime"
+          },
+          "updated": {
+            "$ref": "#/components/schemas/Payments_API_UpdatedDateTime"
+          }
+        }
+      },
+      "Payments_API_Http400ApiValidationError": {
+        "description": "Api Validation Error",
+        "type": "object",
+        "required": [
+          "error_code",
+          "message"
+        ],
+        "properties": {
+          "error_code": {
+            "type": "string",
+            "enum": [
+              "API_VALIDATION_ERROR"
+            ]
+          },
+          "message": {
+            "type": "string",
+            "description": "Fields or values in the payment request does not comply with our API specification. Check the specific error message for debugging."
+          }
+        }
+      },
+      "Payments_API_Http500ServerError": {
+        "type": "object",
+        "required": [
+          "error_code",
+          "message"
+        ],
+        "properties": {
+          "error_code": {
+            "type": "string",
+            "enum": [
+              "SERVER_ERROR"
+            ]
+          },
+          "message": {
+            "type": "string",
+            "description": "An unexpected error occured, our team has been notified and will troubleshoot the issue"
+          }
+        }
+      },
+      "Payments_API_PaymentTokenId": {
+        "type": "string",
+        "description": "Xendit unique Payment Token ID generated as a reference for saved payment token of an end user.",
+        "example": "pt-cc3938dc-c2a5-43c4-89d7-7570793348c2"
+      },
+      "Payments_API_ChannelCode": {
+        "type": "string",
+        "description": "Channel code used to select the payment method provider.\n\n<iframe src=\"https://doc-widget.xendit.co/channel-data-finder/?iframe_id=channel-code-iframe\" frameborder=\"0\" allowfullscreen=\"\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\" title=\"\" style=\"border:1px solid #ccc;width:100%;display:flex;margin-right:auto;max-height:800px;\" width=\"100%\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>\n"
+      },
+      "Payments_API_Country": {
+        "type": "string",
+        "enum": [
+          "ID",
+          "PH",
+          "VN",
+          "TH",
+          "SG",
+          "MY",
+          "HK",
+          "MX"
+        ],
+        "description": "ISO 3166-1 alpha-2 two-letter country code for the country of transaction.",
+        "example": "ID"
+      },
+      "Payments_API_BusinessId": {
+        "type": "string",
+        "description": "Xendit-generated identifier for the business that owns the transaction",
+        "example": "5f27a14a9bf05c73dd040bc8"
+      },
+      "Payments_API_CustomerId": {
+        "type": "string",
+        "maxLength": 41,
+        "description": "Xendit unique Customer ID generated as reference for the end user",
+        "example": "cust-b98d6f63-d240-44ec-9bd5-aa42954c4f48"
+      },
+      "Payments_API_ReferenceId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 255,
+        "description": "A Reference ID from merchants to identify their request."
+      },
+      "Payments_API_Currency": {
+        "type": "string",
+        "enum": [
+          "IDR",
+          "PHP",
+          "VND",
+          "THB",
+          "SGD",
+          "MYR",
+          "USD",
+          "HKD",
+          "AUD",
+          "GBP",
+          "EUR",
+          "JPY",
+          "MXN",
+          "AED",
+          "AFN",
+          "ALL",
+          "AMD",
+          "AOA",
+          "ARS",
+          "AWG",
+          "AZN",
+          "BAM",
+          "BBD",
+          "BDT",
+          "BGN",
+          "BHD",
+          "BIF",
+          "BMD",
+          "BND",
+          "BOB",
+          "BOV",
+          "BRL",
+          "BSD",
+          "BTN",
+          "BWP",
+          "BYN",
+          "BZD",
+          "CAD",
+          "CDF",
+          "CHF",
+          "CLF",
+          "CLP",
+          "CNY",
+          "COP",
+          "COU",
+          "CRC",
+          "CUC",
+          "CUP",
+          "CVE",
+          "CZK",
+          "DJF",
+          "DKK",
+          "DOP",
+          "DZD",
+          "EGP",
+          "ERN",
+          "ETB",
+          "FJD",
+          "FKP",
+          "GEL",
+          "GHS",
+          "GIP",
+          "GMD",
+          "GNF",
+          "GTQ",
+          "GYD",
+          "HNL",
+          "HTG",
+          "HUF",
+          "ILS",
+          "INR",
+          "IQD",
+          "IRR",
+          "ISK",
+          "JMD",
+          "JOD",
+          "KES",
+          "KGS",
+          "KHR",
+          "KMF",
+          "KPW",
+          "KRW",
+          "KWD",
+          "KYD",
+          "KZT",
+          "LAK",
+          "LBP",
+          "LKR",
+          "LRD",
+          "LSL",
+          "LYD",
+          "MAD",
+          "MDL",
+          "MGA",
+          "MKD",
+          "MMK",
+          "MNT",
+          "MOP",
+          "MRU",
+          "MUR",
+          "MVR",
+          "MWK",
+          "MZN",
+          "NAD",
+          "NGN",
+          "NIO",
+          "NOK",
+          "NPR",
+          "NZD",
+          "OMR",
+          "PAB",
+          "PEN",
+          "PGK",
+          "PKR",
+          "PLN",
+          "PYG",
+          "QAR",
+          "RON",
+          "RSD",
+          "RUB",
+          "RWF",
+          "SAR",
+          "SBD",
+          "SCR",
+          "SDG",
+          "SEK",
+          "SHP",
+          "SLE",
+          "SOS",
+          "SRD",
+          "SSP",
+          "STN",
+          "SVC",
+          "SYP",
+          "SZL",
+          "TJS",
+          "TMT",
+          "TND",
+          "TOP",
+          "TRY",
+          "TTD",
+          "TWD",
+          "TZS",
+          "UAH",
+          "UGX",
+          "UYU",
+          "UZS",
+          "VEF",
+          "VES",
+          "VUV",
+          "WST",
+          "XAF",
+          "XCD",
+          "XCG",
+          "XOF",
+          "XPF",
+          "YER",
+          "ZAR",
+          "ZMW",
+          "ZWG",
+          "ZWL"
+        ],
+        "description": "ISO 4217 three-letter currency code for the payment.",
+        "example": "IDR"
+      },
+      "Payments_API_ChannelProperties": {
+        "type": "object",
+        "description": "Data required to initiate transaction with payment method provider. Refer to the Payment Method Options information in the channel_code field above for the full list of required properties for each payment method.\n"
+      },
+      "Payments_API_ArrayOfActions": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Payments_API_Actions"
+        }
+      },
+      "Payments_API_PaymentTokenStatus": {
+        "type": "string",
+        "enum": [
+          "REQUIRES_ACTION",
+          "PENDING",
+          "ACTIVE",
+          "FAILED",
+          "EXPIRED",
+          "CANCELED"
+        ],
+        "description": "Status of the payment token.",
+        "example": "ACTIVE"
+      },
+      "Payments_API_TokenDetails": {
+        "type": "object",
+        "description": "Account information provided by the payment method provider. Fields returned are dependent on what is made available by the provider.\n<iframe src=\"https://doc-widget.xendit.co/channel-details/token?type=pay-with-token,pay-and-save,save&iframe_id=channel-token-iframe\" frameborder=\"0\" allowfullscreen=\"\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\" title=\"\" style=\"border:1px solid #ccc;width:100%;display:flex;margin-right:auto;max-height:800px;\" width=\"100%\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>\n",
+        "properties": {
+          "authorization_data": {
+            "$ref": "#/components/schemas/Payments_API_AuthorizationData"
+          },
+          "authentication_data": {
+            "$ref": "#/components/schemas/Payments_API_AuthenticationData"
+          },
+          "account_name": {
+            "type": "string",
+            "description": "Name of the owner of the account bound to the token.\n"
+          },
+          "account_balance": {
+            "type": "string",
+            "description": "Balance of the account bound to the token.\n"
+          },
+          "account_point_balance": {
+            "type": "string",
+            "description": "Point balance of the account bound to the token.\n"
+          },
+          "account_number": {
+            "type": "string",
+            "description": "Account number bound to the token.\n"
+          }
+        }
+      },
+      "Payments_API_PaymentTokenFailureCodes": {
+        "type": "string",
+        "enum": [
+          "ACCOUNT_ALREADY_LINKED",
+          "INVALID_ACCOUNT_DETAILS",
+          "AUTHENTICATION_FAILED",
+          "CARD_DECLINED",
+          "CAPTURE_AMOUNT_EXCEEDED ",
+          "INSUFFICIENT_BALANCE",
+          "ISSUER_UNAVAILABLE",
+          "CHANNEL_UNAVAILABLE",
+          "INVALID_MERCHANT_SETTINGS"
+        ],
+        "description": "Failure codes for payment tokens.",
+        "example": "AUTHENTICATION_FAILED"
+      },
+      "Payments_API_Description": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000,
+        "description": "A custom description for the Payment Request.",
+        "example": "Payment for your order #123"
+      },
+      "Payments_API_MerchantMetadata": {
+        "type": "object",
+        "description": "Key-value entries for your custom data.\nXendit supports up to 50 key-value pairs, with key names up to 40 characters and primitive values of up to 500 characters in length.\nXendit will not use this data for any processing.\n",
+        "example": {
+          "my_custom_id": "merchant-123",
+          "my_custom_order_id": "order-123"
+        }
+      },
+      "Payments_API_CreatedDateTime": {
+        "type": "string",
+        "format": "date-time",
+        "description": "ISO 8601 date-time format.\n",
+        "example": "2021-12-31T23:59:59Z"
+      },
+      "Payments_API_UpdatedDateTime": {
+        "type": "string",
+        "format": "date-time",
+        "description": "ISO 8601 date-time format.\n",
+        "example": "2021-12-31T23:59:59Z"
+      },
+      "Payments_API_Actions": {
+        "description": "Actions object contains possible next steps merchants can take to proceed with payment collection from end user",
+        "type": "object",
+        "properties": {
+          "type": {
+            "enum": [
+              "PRESENT_TO_CUSTOMER",
+              "REDIRECT_CUSTOMER",
+              "API_POST_REQUEST"
+            ],
+            "description": "The type of action that merchant system will need to handle to complete payment."
+          },
+          "descriptor": {
+            "enum": [
+              "CAPTURE_PAYMENT",
+              "PAYMENT_CODE",
+              "QR_STRING",
+              "VIRTUAL_ACCOUNT_NUMBER",
+              "WEB_URL",
+              "DEEPLINK_URL",
+              "VALIDATE_OTP",
+              "RESEND_OTP"
+            ],
+            "description": "The type of action that merchant system will need to handle to complete payment."
+          },
+          "value": {
+            "type": "string",
+            "description": "The specific value that will be used by merchant to complete the action"
+          }
+        }
+      },
+      "Payments_API_AuthorizationData": {
+        "type": "object",
+        "description": "Specific to cards transaction only. Details about the card authorization processing.\n",
+        "properties": {
+          "authorization_code": {
+            "type": "string",
+            "description": "Authorization approval code from the scheme. 6 alphanumeric characters."
+          },
+          "cvn_verification_result": {
+            "type": "string",
+            "enum": [
+              "M",
+              "N"
+            ],
+            "description": "Whether CVN input matches with the issuer's data."
+          },
+          "address_verification_result": {
+            "type": "string",
+            "enum": [
+              "M",
+              "N"
+            ],
+            "description": "Whether the end user's address input matches with the issuer's data."
+          },
+          "retrieval_reference_number": {
+            "type": "string",
+            "description": "Receipt reference number communicated to the end user by their card issuer for this specific payment. This a commonly used reference number for the end users to raise tickets."
+          },
+          "network_response_code": {
+            "type": "string",
+            "description": "The response code returned by the scheme (Visa, Mastercard, JCB, China Unionpay or Amex)."
+          },
+          "network_response_code_descriptor": {
+            "type": "string",
+            "description": "Description of the response code."
+          },
+          "network_transaction_id": {
+            "type": "string",
+            "description": "Transaction ID received from the card scheme. Only available for merchants on switcher model."
+          },
+          "transaction_link_id": {
+            "type": "string",
+            "description": "Mastercard Transaction Link Identifier (TLID) received from the card scheme. Returned for Mastercard transactions only."
+          },
+          "acquirer_merchant_id": {
+            "type": "string",
+            "description": "Acquirer's record of the MID that was used to process this transaction. Only available for merchants on switcher model."
+          },
+          "reconciliation_id": {
+            "type": "string",
+            "description": "Acquirer's transaction record of the payment on their settlement statement. Only available for merchants on switcher model."
+          }
+        }
+      },
+      "Payments_API_AuthenticationData": {
+        "type": "object",
+        "description": "Specific to cards transaction only. Details about the card authentication.\n",
+        "properties": {
+          "flow": {
+            "type": "string",
+            "enum": [
+              "FULL_AUTH",
+              "FRICTIONLESS"
+            ],
+            "description": "Indicates the flow that was used for the 3DS authentication."
+          },
+          "a_res": {
+            "type": "object",
+            "description": "Details about the card authentication response from the 3DS server.\n",
+            "properties": {
+              "eci": {
+                "type": "string",
+                "description": "Payment system-specific value provided by the ACS or DS to indicate the results of the attempt to authenticate the Cardholder."
+              },
+              "message_version": {
+                "type": "string",
+                "description": "The 3DS protocol version which has been used to perform 3DS."
+              },
+              "authentication_value": {
+                "type": "string",
+                "description": "The result value from the 3DS transaction received from the ACS. This value is no longer present on responses after 45 days have passed after the authentication. Note that Mastercard and Visa use a different underlying format."
+              },
+              "ds_trans_id": {
+                "type": "string",
+                "description": "Universally unique transaction identifier assigned by the DS to identify a single transaction."
+              }
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "Payments_API_BasicAuth": {
+        "type": "http",
+        "scheme": "basic"
+      }
+    }
+  }
+}
+````
+
+========================================================================
+
 # apidocs/list-refunds-for-a-payment.md
 
 ========================================================================
@@ -67447,6 +68197,304 @@ Learn the different payout destinations that we support along with its destinati
 ========================================================================
 
 <!DOCTYPE html><html lang="en-US"><head><title>Just a moment...</title><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=Edge"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="content-security-policy" content="default-src &#39;none&#39;; script-src &#39;nonce-g5J8viUd3IVKTx6aovJbAd&#39; &#39;unsafe-eval&#39; https://challenges.cloudflare.com; script-src-attr &#39;none&#39;; style-src &#39;unsafe-inline&#39;; img-src &#39;self&#39; https://challenges.cloudflare.com; connect-src &#39;self&#39; https://challenges.cloudflare.com; frame-src &#39;self&#39; https://challenges.cloudflare.com blob:; child-src &#39;self&#39; https://challenges.cloudflare.com blob:; worker-src blob:; form-action http: https:; base-uri &#39;self&#39;"><style>*{box-sizing:border-box;margin:0;padding:0}html{line-height:1.15;-webkit-text-size-adjust:100%;color:#313131;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji"}body{display:flex;flex-direction:column;height:100vh;min-height:100vh}.main-content{margin:8rem auto;padding-left:1.5rem;max-width:60rem}@media (width <= 720px){.main-content{margin-top:4rem}}#challenge-error-text{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgZmlsbD0ibm9uZSI+PHBhdGggZmlsbD0iI0IyMEYwMyIgZD0iTTE2IDNhMTMgMTMgMCAxIDAgMTMgMTNBMTMuMDE1IDEzLjAxNSAwIDAgMCAxNiAzbTAgMjRhMTEgMTEgMCAxIDEgMTEtMTEgMTEuMDEgMTEuMDEgMCAwIDEtMTEgMTEiLz48cGF0aCBmaWxsPSIjQjIwRjAzIiBkPSJNMTcuMDM4IDE4LjYxNUgxNC44N0wxNC41NjMgOS41aDIuNzgzem0tMS4wODQgMS40MjdxLjY2IDAgMS4wNTcuMzg4LjQwNy4zODkuNDA3Ljk5NCAwIC41OTYtLjQwNy45ODQtLjM5Ny4zOS0xLjA1Ny4zODktLjY1IDAtMS4wNTYtLjM4OS0uMzk4LS4zODktLjM5OC0uOTg0IDAtLjU5Ny4zOTgtLjk4NS40MDYtLjM5NyAxLjA1Ni0uMzk3Ii8+PC9zdmc+");background-repeat:no-repeat;background-size:contain;padding-left:34px}</style><meta http-equiv="refresh" content="360"></head><body><div class="main-wrapper" role="main"><div class="main-content"><noscript><div class="h2"><span id="challenge-error-text">Enable JavaScript and cookies to continue</span></div></noscript></div></div><script nonce="g5J8viUd3IVKTx6aovJbAd">(function(){window._cf_chl_opt = {cFPWv: 'g',cH: 'OPuZT8ygOPQChdWZV25D90hB12bFfAcnZwGlipD3TSY-1785609857-1.2.1.1-VD_T8.QBm2CC8TajuwrrlDNtk4k8_V8ag0jM08HojE.SxpZ38NkO1cxSnHbt_sY2',cITimeS: '1785609857',cN: 'g5J8viUd3IVKTx6aovJbAd',cRay: 'a246fe4abbed9b07',cTplB: '0',cTplC:0,cTplO:0,cTplV:5,cType: 'interactive',cUPMDTk:"/docs/philippines-withholding-tax.md?__cf_chl_tk=FjMxIzXjPc6WamKl_MizI0nyL7YokgNLSKPGMspU2kM-1785609857-1.0.1.1-rmCQTHpbZf_7EOyY6MayimEzvyo.G.UryhXynuoWz6Q",cvId: '3',cZone: 'docs.xendit.co',fa:"/docs/philippines-withholding-tax.md?__cf_chl_f_tk=FjMxIzXjPc6WamKl_MizI0nyL7YokgNLSKPGMspU2kM-1785609857-1.0.1.1-rmCQTHpbZf_7EOyY6MayimEzvyo.G.UryhXynuoWz6Q",md: 'cPE6rL.ML39jS97BN.I5_XDjx7OUP7qYs17QToI9X.E-1785609857-1.2.1.1-.p84sq94rZxKqCj3hL5rlk14imsirgQrgUvI0YFstC7Y5Ubq4a36m2QGzyk2QUZthHVjUJLJ8btumzlYlDmXRBuYWSVxM9gcujtkgzgl7RufciKom0C_I1Kn3yW2QyQwkNFL5Q0galIFBXYt0T_lmok9_oSSJEkSEDQvIH0cCaRE_I7gW.QVjEFnrPvSl177K2xUNhHNBjtNi59IczuAUYj.FVkXb_YzgVped.S1A9J5SAn.lPuGlbg5BEZE5pPAvK5oweS8uS5PJjkzZa32lIb03nUHpOymocYo7Fw64CUEpNyEKw3W1KPPMFApS1takX85bNwGWIjgAbhi2vZjs4rrdB9g3NmJYlm3O_QkqzpgTNbKTPFHnJMNEs2gdBEpKeeYYgP2KpxunCPlti.P1Rc7rG73Q632yBdtM.TaHltAccQ5TI_t2Y6E9nm4OXtsZt6NbvMeTBuzIxfRKKtuKRJUQB8oDExeQE54OPwzij6dufjXP3JpAvhF4C5wTSZkPxC3uSKTTQXHKYXNF1KjDkXdIrQmOvUQIFl71rhoiaxPD6UoMO.PvmXX6tZCXoF88QVBOeZvuGa5O7I6FBSwZhdhs6y0akdCCOAeZq2Kpg4l4lTAxLFFxCcIkZpZieHffSU8tLJumpsOAwwyH.ou4YELiUaLAB2H25lPZktB8pvMzEPPwn69D21xnKZfkoaEu7iSaOTuKa_y2rup1V585wQdl8RU_TifYM2Cl6dpfLhXPUPg2ilcU1I7jhZ9zPDneL.7a5u6mG23F2tNhi86FeFdFZ9WVvEuyKiVhGOWVUPCJ7fwOsoxzsUWhqTS6ZB2ZrTjPRE1e3XWDFil1sc8RRM2Oq8wloh.HqVzQSbD1C4V1aU4w.r.FILKu9jiLryGKciRhPn_Lpz1n.TDo52TRHgM4WL4vRgIP07u0K5ss6kj3bpmO2X6JEqSrxE9FFHBYg3ddECzyEJm3nbqY6Rvi6quVte4ICH7NRtpDH6pqI.lYwjhJZmD2fQcqmD8VH2ME6Ef0x0SYkNCNyMn0PU1W3j73LlHCQNc6p2XbNy2UsRamtbhw6LONfk6axLDP3Ew',mdrd: 'rP0V5ujX22dL4y_TC745xgrx6OS.4axf4ngvg9BZFFE-1785609857-1.2.1.1-rcpvkDCTiktIZGx0_kWWU1gUE4HL6Nnm92_UuUOdd4oWqI84zrBh549cqN21uXGqanc6VxYeS0yTggb6wMFpBVeQzwng5LhbSyIUrMIoTVk3Hb05mQKludsvOk0kYIx9NN5BoOH30Vg76wvllawYRcZ3qh1.cy0XNR8fPYApn6aCXs4Vtks_Cg1ZOfMwy24L81TCSS28B.yurifHfJHAGF.g_aVOy.GgB8koq6ExT8Q',};var a = document.createElement('script');a.nonce = 'g5J8viUd3IVKTx6aovJbAd';a.src = '/cdn-cgi/challenge-platform/h/g/orchestrate/chl_page/v1?ray=a246fe4abbed9b07';window._cf_chl_opt.cOgUHash = location.hash === '' && location.href.indexOf('#') !== -1 ? '#' : location.hash;window._cf_chl_opt.cOgUQuery = location.search === '' && location.href.slice(0, location.href.length - window._cf_chl_opt.cOgUHash.length).indexOf('?') !== -1 ? '?' : location.search;if (window.history && window.history.replaceState) {var ogU = location.pathname + window._cf_chl_opt.cOgUQuery + window._cf_chl_opt.cOgUHash;history.replaceState(null, null,"/docs/philippines-withholding-tax.md?__cf_chl_rt_tk=FjMxIzXjPc6WamKl_MizI0nyL7YokgNLSKPGMspU2kM-1785609857-1.0.1.1-rmCQTHpbZf_7EOyY6MayimEzvyo.G.UryhXynuoWz6Q"+ window._cf_chl_opt.cOgUHash);a.onload = function() {history.replaceState(null, null, ogU);}}document.getElementsByTagName('head')[0].appendChild(a);}());</script></body></html>
+
+========================================================================
+
+# docs/platform-token-sharing-cards.md
+
+========================================================================
+
+---
+title: "Platform token sharing for Cards"
+slug: "platform-token-sharing-cards"
+description: "Learn how Xendit token sharing lets shoppers reuse saved cards across XenPlatform master and sub-accounts, including eligibility, consent, activation, and limits."
+tags: ["Payment Tokens", "Token Sharing"]
+updated: 2026-12-14T06:39:10Z
+published: 2026-12-14T06:39:10Z
+canonical: "https://docs.xendit.co/docs/platform-token-sharing-cards"
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.xendit.co/llms.txt
+> Use this file to discover all available pages before exploring further.
+
+# Platform token sharing for Cards
+
+Token sharing lets a shopper save a card once and use it across the accounts of your XenPlatform, without entering the card again.
+
+> **Note:** Token sharing implementation require accounts to be under Xenplatform relationship. No changes to the current Xenplatform API integration. Learn more about Xenplatform in the documentation [here](/v1/docs/xenplatform-overview)
+
+## What is token sharing?
+
+When an end user saves a card, Xendit creates a payment token for that card. Normally, only the account that created the token can use it.
+
+With token sharing turned on, a token created by one account in your platform can also be used to pay on other accounts in the same platform. This works in any direction:
+
+| Token created by | Can be used by |
+| --- | --- |
+| Master account | Sub-accounts |
+| Sub-account | Master account |
+| Sub-account | Other sub-accounts under the same master account and operated by master account api key |
+
+**Example**
+
+A food-ordering platform has many restaurants as sub-accounts. A customer saves a card while paying at Restaurant A. Later, the customer orders from Restaurant B on the same platform and pays with the saved card, without entering the card details again.
+
+**Example Shopper Journey**
+
+This example uses a platform with two restaurants as sub-accounts, Restaurant A and Restaurant B. The same journey works in any direction: master to sub-account, sub-account to master, or one sub-account to another.
+
+| Step | What the shopper does | What happens behind the scenes |
+| --- | --- | --- |
+| 1. Pays at Restaurant A | Enters their card details. Sees the terms saying the saved card can be used with other merchants on the platform, agrees, and chooses to save the card. | The card is saved and a token is created under Restaurant A's account. |
+| 2. Completes the payment | Finishes the payment, including any authentication the card needs. | The payment is processed as usual. |
+| 3. Returns to order from Restaurant B | Opens Restaurant B on the same platform and sees their saved card, for example "Visa ending 1234". | Your platform shows the saved card, using the token created earlier. |
+| 4. Chooses the saved card | Selects the saved card and confirms the order. They don't enter the card number again. | Your platform creates the payment using the shared token. |
+| 5. Gets the result | Sees the payment confirmation. | The payment is recorded under Restaurant B's account. |
+
+## Example on Payment Request API
+
+**Master account creates a token**
+
+```
+curl --location 'https://api.xendit.co/v3/payment_tokens' \
+--header 'API-VERSION: 2024-11-11' \
+--data-raw '{
+    "channel_code": "CARDS",
+    "country": "ID",
+    "currency": "IDR",
+    "reference_id": "session-test-response-pt-1795157909",
+    "channel_properties": {
+        "card_details": {
+            "card_number": "4000000000001091",
+            "expiry_year": "2030",
+            "expiry_month": "04",
+            "cardholder_first_name": "John",
+            "cardholder_last_name": "Suminto",
+            "cardholder_email": "john.snow@gmail.com",
+            "cardholder_phone_number": "+6285210135600",
+            "cvn": "123"
+        },
+        "skip_three_ds": true,
+        "success_return_url": "https://redirect.me/goodstuff",
+        "failure_return_url": "https://redirect.me/badstuff",
+        "billing_information": {
+            "first_name": "John",
+            "last_name": "Doe",
+            "email": "john@xendit.co",
+            "country": "DE",
+            "street_line1": "jalan raya",
+            "street_line2": "kampung",
+            "city": "jakarta",
+            "province_state": "jakarta",
+            "postal_code": "12345",
+            "phone_number": "+661234567890"
+        }
+    }
+}'
+```
+
+Response
+
+```
+{
+    "payment_token_id": "pt-d366d376-8b53-85d1-b1f6-1a40fb6be227",
+    "status": "ACTIVE",
+    "channel_code": "CARDS",
+    "business_id": "5fc74109afec33733f06cef2",
+    "country": "ID",
+    "reference_id": "session-test-response-pt-1795157907",
+    "currency": "IDR",
+    "created": "2026-11-20T06:58:27.158Z",
+    "updated": "2026-11-20T06:58:27.158Z",
+    "channel_properties": {
+        "card_details": {
+            "masked_card_number": "400000XXXXXX1091",
+            "expiry_month": "04",
+            "expiry_year": "2030",
+            "fingerprint": "63b25c13189b86001918cfed",
+            "type": "CREDIT",
+            "network": "VISA",
+            "country": "ID",
+            "issuer": "BRI",
+            "cardholder_first_name": "John",
+            "cardholder_last_name": "Suminto",
+            "cardholder_email": "john.snow@gmail.com",
+            "cardholder_phone_number": "+6285210135600"
+        },
+        "success_return_url": "https://redirect.me/goodstuff",
+        "failure_return_url": "https://redirect.me/badstuff",
+        "skip_three_ds": true,
+        "card_on_file_type": "CUSTOMER_UNSCHEDULED",
+        "transaction_sequence": "INITIAL",
+        "billing_information": {
+            "first_name": "John",
+            "last_name": "Doe",
+            "email": "john@xendit.co",
+            "country": "DE",
+            "street_line1": "jalan raya",
+            "street_line2": "kampung",
+            "city": "jakarta",
+            "province_state": "jakarta",
+            "postal_code": "12345",
+            "phone_number": "+661234567890"
+        }
+    },
+    "actions": [],
+    "token_details": {
+        "authorization_data": {
+            "network_response_code": "00",
+            "network_response_code_descriptor": "Approved and completed sucessfully",
+            "cvn_verification_result": "MATCH",
+            "address_verification_result": "MATCH",
+            "authorization_code": "191534",
+            "retrieval_reference_number": "632306270802",
+            "acquirer_merchant_id": "xendit_ctv_agg",
+            "reconciliation_id": "7951579074436824603813",
+            "network_transaction_id": "016153570198200"
+        }
+    }
+}
+```
+
+**Master Account, on behalf of its Sub Account, uses the Master Account’s Token**
+
+using for-user-id of sub-account: 6a2a7790a6013d07a72867b5
+
+```
+curl --location 'https://api.xendit.co/v3/payment_requests' \
+--header 'api-version: 2024-11-11' \
+--header 'for-user-id: 6a2a7790a6013d07a72867b5' \
+--data-raw '
+{
+    "payment_token_id": "pt-d366d376-8b53-85d1-b1f6-1a40fb6be227", // M
+    "type": "PAY",
+    "country": "ID",
+    "currency": "IDR",
+    "request_amount": 10000,
+    "capture_method": "AUTOMATIC",
+    "reference_id": "test_reference_id_1795600569",
+    "description": "test_description_1795600569",
+    "channel_properties": {
+        "card_details": {
+            "cvn": "123"
+        },
+        "skip_three_ds": true
+    },
+    "metadata": {
+        "foo": "bar"
+    }
+}
+```
+
+Response
+
+```
+{
+    "payment_request_id": "pr-0ef6dc27-8aae-858c-bd48-fc9b9a0fe515",
+    "status": "SUCCEEDED",
+    "type": "PAY",
+    "channel_code": "CARDS",
+    "business_id": "6a2a7790a6013d07a72867b5",
+    "country": "ID",
+    "reference_id": "test_reference_id_1795600567",
+    "currency": "IDR",
+    "capture_method": "AUTOMATIC",
+    "request_amount": 10000,
+    "created": "2026-11-25T09:56:08.903Z",
+    "updated": "2026-11-25T09:56:08.920Z",
+    "channel_properties": {
+        "skip_three_ds": true,
+        "card_on_file_type": "CUSTOMER_UNSCHEDULED",
+        "transaction_sequence": "SUBSEQUENT",
+        "billing_information": {
+            "first_name": "John",
+            "last_name": "Doe",
+            "email": "john@xendit.co",
+            "country": "DE",
+            "street_line1": "jalan raya",
+            "street_line2": "kampung",
+            "city": "jakarta",
+            "province_state": "jakarta",
+            "postal_code": "12345",
+            "phone_number": "+661234567890"
+        }
+    },
+    "description": "test_description_1795600567",
+    "metadata": {
+        "foo": "bar"
+    },
+    "payment_token_id": "pt-d366d376-8b53-85d1-b1f6-1a40fb6be227",
+    "latest_payment_id": "py-0ef6dc27-8aae-858c-bd48-fc9b9a0fe515",
+    "latest_payment": {
+        "payment_id": "py-0ef6dc27-8aae-858c-bd48-fc9b9a0fe515",
+        "business_id": "6a2a7790a6013d07a72867b5",
+        "reference_id": "test_reference_id_1795600567",
+        "payment_request_id": "pr-0ef6dc27-8aae-858c-bd48-fc9b9a0fe515",
+        "payment_token_id": "pt-d366d376-8b53-85d1-b1f6-1a40fb6be227",
+        "type": "PAY",
+        "country": "ID",
+        "currency": "IDR",
+        "request_amount": 10000,
+        "capture_method": "AUTOMATIC",
+        "channel_code": "CARDS",
+        "status": "SUCCEEDED",
+        "created": "2026-11-25T09:56:08.903Z",
+        "updated": "2026-11-25T09:56:08.920Z",
+        "captures": [
+            {
+                "capture_id": "cptr-7da0a3f6-3a5a-85a8-8c2e-ea1ed9371ec1",
+                "capture_timestamp": "2026-11-25T09:56:09.428Z",
+                "capture_amount": 10000
+            }
+        ],
+        "metadata": {
+            "foo": "bar"
+        },
+        "payment_details": {
+            "authorization_data": {
+                "network_response_code": "00",
+                "network_response_code_descriptor": "Approved and completed sucessfully",
+                "address_verification_result": "NOT_AVAILABLE",
+                "authorization_code": "695516",
+                "retrieval_reference_number": "632909805071",
+                "acquirer_merchant_id": "xendit_ctv_agg",
+                "reconciliation_id": "7956005695766316503813",
+                "network_transaction_id": "1204MPLUNMYG8"
+            }
+        }
+    },
+    "actions": []
+}
+```
+
+## Eligibility
+
+Token sharing is available only for accounts in a XenPlatform relationship, which means a master account and its sub-accounts.
+
+It is not available for standalone accounts that are not part of a XenPlatform structure.
+
+Token sharing applies to your platform as a whole. You can't limit it to selected sub-accounts. For example, you can't share a token with the master account and Sub-account B while excluding Sub-account C.
+
+---
+
+## Activate token sharing
+
+Token sharing is not turned on by default. Xendit reviews each request before activating it.
+
+1. Request activation. Contact Merchant Support at help@xendit.co, or your Account Manager or Customer Success Manager. Explain your use case and how you plan to use shared tokens across your platform.
+2. Get your shopper's consent. Before a shopper a card, show them terms and conditions that clearly say their saved card can be used for transactions with other sub-merchants on your platform. You are responsible for collecting this consent.
+3. Xendit reviews your use case. Xendit assesses your business use case and the shopper flow. As part of the review, Xendit also looks at how the accounts in your platform are set up.
+4. Xendit activates token sharing. If your request is approved, Xendit turns on token sharing for your platform.
+5. Create new tokens. After activation, create new tokens as you normally do. Those new tokens can be used across all accounts in your platform.
+
+## Things to know
+
+- **Only new tokens**. Create tokens after token sharing is active. Tokens created before activation are not covered.
+
+## Related
+
+- [Overview](/xenplatform-overview.md)
 
 ========================================================================
 

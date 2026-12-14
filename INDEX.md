@@ -1,6 +1,6 @@
 # Index — Docs
 Source: https://docs.xendit.co/llms.txt
-Pages: 372
+Pages: 374
 
 | Path | First heading |
 |---|---|
@@ -73,6 +73,7 @@ Pages: 372
 | [apidocs/introduction.md](https://docs.xendit.co/apidocs/introduction.md) | Introduction |
 | [apidocs/list-accounts.md](https://docs.xendit.co/apidocs/list-accounts.md) | List accounts |
 | [apidocs/list-all-disputes-1.md](https://docs.xendit.co/apidocs/list-all-disputes-1.md) | List all disputes |
+| [apidocs/list-payment-tokens-of-a-customer.md](https://docs.xendit.co/apidocs/list-payment-tokens-of-a-customer.md) | List payment tokens of a customer |
 | [apidocs/list-refunds-for-a-payment.md](https://docs.xendit.co/apidocs/list-refunds-for-a-payment.md) | List refunds for a payment |
 | [apidocs/list-transactions.md](https://docs.xendit.co/apidocs/list-transactions.md) | List Transactions |
 | [apidocs/managed-account-status-webhook-notification.md](https://docs.xendit.co/apidocs/managed-account-status-webhook-notification.md) | Managed account status webhook notification |
@@ -299,6 +300,7 @@ Pages: 372
 | [docs/permata-virtual-account.md](https://docs.xendit.co/docs/permata-virtual-account.md) |  |
 | [docs/philippines-business-documents.md](https://docs.xendit.co/docs/philippines-business-documents.md) |  |
 | [docs/philippines-withholding-tax.md](https://docs.xendit.co/docs/philippines-withholding-tax.md) |  |
+| [docs/platform-token-sharing-cards.md](https://docs.xendit.co/docs/platform-token-sharing-cards.md) | Platform token sharing for Cards |
 | [docs/plug-in-cloudbeds.md](https://docs.xendit.co/docs/plug-in-cloudbeds.md) |  |
 | [docs/plug-ins-overview.md](https://docs.xendit.co/docs/plug-ins-overview.md) |  |
 | [docs/prohibited-and-high-risk-industries-and-countries.md](https://docs.xendit.co/docs/prohibited-and-high-risk-industries-and-countries.md) |  |
